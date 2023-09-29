@@ -2,24 +2,22 @@
 using namespace std;
 
 int hanoi(int n, int orig, int dest, int temp, int mov) {
-    mov = mov + 1;
 
     if(n == 1){
+        --orig;
+        ++dest;
+        ++mov;
         return mov;
     } else {
 
+    
         if(orig != 0){
-            hanoi(n-1, orig, 0, temp, mov);
-            temp = temp + 1;
-            orig = orig - 1;
-            
-        } else if(orig == 0 && temp > 0) {
-            hanoi(n-1, orig, 0, temp, mov);
-            temp = temp + 1;
-            orig = orig - 1;
-        } 
+            hanoi(n, --orig, dest, ++temp, ++mov);
+        }
 
-        return mov;  
+        if(temp > 0){
+            hanoi(--n, orig, ++dest, --temp, ++mov);
+        }
     }
 
 
@@ -28,9 +26,15 @@ int hanoi(int n, int orig, int dest, int temp, int mov) {
 
 int main() {
 
-    int n;
-    cin >> n;
+    int n, testeCount =0;
     
-    hanoi(n, n, 0, 0, 0);
+    while(cin >> n && n != 0){
+
+        cout << "Teste " << testeCount << endl;
+        cout << hanoi(n, n, 0, 0, 0) << endl;
+
+    }
+    
+   
   return 0;
 }
