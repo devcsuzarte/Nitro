@@ -13,7 +13,9 @@ void order(string nomes[], int n){
 
             int indexWD = 0;
 
-            while((int(nomes[indiceMenor][indexWD]) == int(nomes[j][indexWD])) && (indexWD+1 < nomes[indiceMenor].length() && indexWD+1 < nomes[indiceMenor].length())){
+            while((int(nomes[indiceMenor][indexWD]) == int(nomes[j][indexWD]))
+             && 
+             (indexWD+1 < nomes[indiceMenor].length() && indexWD+1 < nomes[indiceMenor].length())){
                 ++indexWD;
             }
 

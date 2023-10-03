@@ -6,31 +6,42 @@ using namespace std;
 
 int main() {
 
-  struct {
-    string name;
+  int n, inst=0;
+
+ while(cin >> n){
+
+   struct {
     int points;
-  } Student[0];  
-  
-  int n, instancia = 0;
+    string name;
+  } Student[n];
 
-
-  while(cin >> n){
-    ++instancia;
-     Student[n];
-
-
-  for (int i=0; i < n; i++){
+  for(int i=0; i<n; i++){
 
     cin >> Student[i].name >> Student[i].points;
   }
 
+  //ORDENAÇÃO
+
+  for(int i=0; i<n-1; i++){
+
+    int indexMenor = 0;
+
+      for(int j=0; j<n; j++){
+        if(Student[j].points < Student[indexMenor].points){
+          indexMenor = j;
+        }
+      } if(i != indexMenor){
+        swap(Student[i], Student[indexMenor]);
+      }
   }
 
-  for (int i=0; i < n; i++){
 
-    cout << Student[i].name << " " << Student[i].points;
+  cout << ++inst << endl;
+  for(int i=0; i<n; i++){
+    cout << Student[i].name << " " << Student[i].points << endl;
   }
-  
+
+ }
 
   return 0;
 }
