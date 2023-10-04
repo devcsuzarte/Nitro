@@ -3,45 +3,59 @@
 
 using namespace std;
 
+string checkString(string one, string two) {
+
+     int indexWD = 0;
+
+            while((int(one[indexWD]) == int(two[indexWD]))
+             && (indexWD < one.length() && indexWD < two.length())){
+                ++indexWD;
+            }
+
+            if(int(one[indexWD]) < int(two[indexWD])){
+              return two;
+            } else{
+              return one;
+            }
+}
 
 int main() {
 
+  
+
   int n, inst=0;
 
- while(cin >> n){
+  while(cin >> n){
 
-   struct {
-    int points;
-    string name;
-  } Student[n];
+    string students[11] = {};
 
-  for(int i=0; i<n; i++){
+    for(int i=0; i < n; i++){
 
-    cin >> Student[i].name >> Student[i].points;
-  }
+          int points;
+          string name;
+          cin >> name >> points;
 
-  //ORDENAÇÃO
+          if(students[points] == ""){
+            students[points] = name;
+          } else {
+            students[points] = checkString(students[points], name);
+          }
 
-  for(int i=0; i<n-1; i++){
+    }
 
-    int indexMenor = 0;
 
-      for(int j=0; j<n; j++){
-        if(Student[j].points < Student[indexMenor].points){
-          indexMenor = j;
-        }
-      } if(i != indexMenor){
-        swap(Student[i], Student[indexMenor]);
+    cout << "Instancia " << ++inst << endl;
+
+    for (string student : students){
+      if(student != ""){
+        cout << student << endl;
+        break;
       }
+    }
   }
 
-
-  cout << ++inst << endl;
-  for(int i=0; i<n; i++){
-    cout << Student[i].name << " " << Student[i].points << endl;
-  }
-
- }
+   
+ 
 
   return 0;
 }
