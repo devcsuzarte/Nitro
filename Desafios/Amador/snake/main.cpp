@@ -24,6 +24,10 @@ int main() {
     } else{
         for(int j=m-1; j >= 0; --j){
             eggs = eggs + snakePath[i][j];
+
+            if(eggs < 0){
+              eggs = 0;
+            }
         }
     } 
   }
