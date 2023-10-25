@@ -4,7 +4,6 @@
 using namespace std;
 
 int main() {
-  // Escreva seu código aqui
   string number;
   
 
