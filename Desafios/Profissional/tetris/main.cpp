@@ -35,6 +35,7 @@ int getSumPoints(int points[], int n){
 int main() {
   
   int j;
+  int teste = 0;
 
   while(cin >> j && j > 0){
 
@@ -43,7 +44,7 @@ int main() {
       string name;
       int points[12];
       int pontuation;
-      int classify = 0;
+      int classify = 1;
 
     } player[j];
 
@@ -63,6 +64,7 @@ int main() {
     }
 
 
+
     // get cassify
      for(int i=0; i < j; i++){
 
@@ -70,19 +72,11 @@ int main() {
         if(p != i){
 
           if(player[i].pontuation < player[p].pontuation){
-            player[i].classify = player[i].classify++;
+            player[i].classify++;
           }
         }
       }
     }
-
-
-    for(int i=0; i < j; i++){
-
-    cout << "Nome: " <<  player[i].name << " Pontos: " << player[i].classify << " Pontuação: " << player[i].pontuation << endl;
-
-  }
-
 
     // get orderlist
 
@@ -92,15 +86,15 @@ int main() {
 
         for(int p=i+1; p < j; p++){
 
-          if(player[i].classify == player[p].classify){
+          if(player[bestPosition].classify == player[p].classify){
 
             int charVerify = 0;
 
-            int limitNameOne = player[i].name.length();
+            int limitNameOne = player[bestPosition].name.length();
             int limitNameTwo = player[p].name.length();
 
-            int orderNameOne = int(player[i].name[charVerify]) + 32;
-            int orderNameTwo = int(player[p].name[charVerify]) + 32;
+            int orderNameOne = int(player[bestPosition].name[charVerify]);
+            int orderNameTwo = int(player[p].name[charVerify]);
 
           
           if(orderNameOne != orderNameTwo){
@@ -115,8 +109,10 @@ int main() {
 
             while((orderNameOne == orderNameTwo) && (charVerify < limitNameOne && charVerify < limitNameTwo)) {
 
-                  orderNameOne = int(player[i].name[++charVerify]);
-                  orderNameTwo = int(player[p].name[++charVerify]);
+                  ++charVerify;
+
+                  orderNameOne = int(player[bestPosition].name[charVerify]);
+                  orderNameTwo = int(player[p].name[charVerify]);
 
                   if(orderNameOne > orderNameTwo){
                     
@@ -129,7 +125,7 @@ int main() {
           
           } else {
             
-            if(player[i].classify > player[p].classify){
+            if(player[bestPosition].classify > player[p].classify){
 
               bestPosition = p;
 
@@ -137,14 +133,25 @@ int main() {
 
           }
 
+    }
 
-          if(bestPosition != i){
+    if(bestPosition != i){
 
             swap(player[i], player[bestPosition]);
           }
-    }
 
   }
+
+
+  cout << "Teste " << ++teste << endl;   
+
+    for(int i=0; i < j; i++){
+
+    cout << player[i].classify << " " << player[i].pontuation << " " << player[i].name << endl;
+
+  }
+
+  cout << endl;
 
     
 
